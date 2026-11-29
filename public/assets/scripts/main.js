@@ -14,7 +14,7 @@
 
     var COL = { c: "#e5384f", p: "#f5b400", a: "#0f9d58" };
     var ST = { c: "Crítico", p: "En atención", a: "Solucionado" };
-    var ICON = { "Plásticos y PET": "🧴", "Orgánicos": "🍂", "Escombros": "🧱", "Foco infeccioso": "⚠️" };
+    var ICON = { "Plásticos y PET": "🧴", "Orgánicos": "🍂", "Escombros": "🧱", "Foco infeccioso": "⚠" };
     var CENTER = [-12.0977, -77.0365];
 
     // Almacenamiento local con respaldo en memoria
@@ -42,7 +42,7 @@
             id: 1, code: "GA-2026-101", t: "Plásticos y PET", s: "p", sev: "Media", 
             lat: -12.0560, lng: -77.0840, addr: "Av. San Marcos, Gonzales", 
             eta: "Pendiente de asignación", when: "Justo ahora", conf: 90.7, 
-            size: "Mediano (Varios sacos / 1-3 m³)", risks: ["🦨 Malos olores"], 
+            size: "Mediano (Varios sacos / 1-3 m³)", risks: ["Malos olores"], 
             supports: 5, recurrence: 2, author: "Valeria Soto",
             vuln: false, ratings: [5, 4], cleanedConfirmed: 0
         },
@@ -50,7 +50,7 @@
             id: 2, code: "GA-2026-102", t: "Foco infeccioso", s: "c", sev: "Alta", 
             lat: -12.0930, lng: -77.0300, addr: "Jr. Los Cedros, San Isidro", 
             eta: "Cuadrilla en camino (2 h)", when: "Hace 12 min", conf: 94.2, 
-            size: "Grande (Desmonte mayor)", risks: ["🐀 Plagas o roedores", "⚠️ Riesgo sanitario", "🏫 Cerca de escuela"], 
+            size: "Grande (Desmonte mayor)", risks: ["Plagas o roedores", "Riesgo sanitario", "Cerca de escuela"], 
             supports: 14, recurrence: 4, author: "Marco Rivas",
             vuln: true, ratings: [], cleanedConfirmed: 0
         },
@@ -58,7 +58,7 @@
             id: 3, code: "GA-2026-103", t: "Escombros", s: "p", sev: "Media", 
             lat: -12.0780, lng: -77.0450, addr: "Av. Salaverry, Jesús María", 
             eta: "Maquinaria asignada (1 día)", when: "Hace 1 h", conf: 88.5, 
-            size: "Grande (Desmonte mayor)", risks: ["🛑 Obstáculo peatonal"], 
+            size: "Grande (Desmonte mayor)", risks: ["Obstáculo peatonal"], 
             supports: 8, recurrence: 1, author: "Vecino anónimo",
             vuln: false, ratings: [], cleanedConfirmed: 0
         },
@@ -66,7 +66,7 @@
             id: 4, code: "GA-2026-104", t: "Orgánicos", s: "a", sev: "Baja", 
             lat: -12.1200, lng: -77.0310, addr: "Parque Kennedy, Miraflores", 
             eta: "Completado y verificado", when: "Ayer", conf: 91.3, 
-            size: "Pequeño (Bolsa puntual)", risks: ["🦨 Malos olores"], 
+            size: "Pequeño (Bolsa puntual)", risks: ["Malos olores"], 
             supports: 9, recurrence: 3, author: "Camila Mendoza",
             vuln: true, ratings: [5, 5, 4], cleanedConfirmed: 6
         },
@@ -74,7 +74,7 @@
             id: 5, code: "GA-2026-105", t: "Plásticos y PET", s: "c", sev: "Alta", 
             lat: -12.1010, lng: -77.0120, addr: "Av. Javier Prado Este, San Borja", 
             eta: "Pendiente de asignación", when: "Hace 25 min", conf: 92.8, 
-            size: "Mediano (Varios sacos)", risks: ["🏫 Cerca de mercado"], 
+            size: "Mediano (Varios sacos)", risks: ["Cerca de mercado"], 
             supports: 11, recurrence: 2, author: "Jorge Peña",
             vuln: true, ratings: [], cleanedConfirmed: 0
         },
@@ -82,7 +82,7 @@
             id: 6, code: "GA-2026-106", t: "Orgánicos", s: "p", sev: "Media", 
             lat: -12.0870, lng: -77.0520, addr: "Av. Arequipa, Lince", 
             eta: "Ruta programada (4 h)", when: "Hace 3 h", conf: 86.9, 
-            size: "Mediano (Varios sacos)", risks: ["🦨 Malos olores"], 
+            size: "Mediano (Varios sacos)", risks: ["Malos olores"], 
             supports: 6, recurrence: 1, author: "Vecino anónimo",
             vuln: false, ratings: [], cleanedConfirmed: 0
         },
@@ -106,7 +106,7 @@
             id: 9, code: "GA-2026-109", t: "Foco infeccioso", s: "p", sev: "Alta", 
             lat: -12.0690, lng: -77.0230, addr: "Av. Wilson, Cercado de Lima", 
             eta: "Inspección sanitaria (6 h)", when: "Hace 5 h", conf: 90.0, 
-            size: "Mediano (Varios sacos)", risks: ["🐀 Plagas o roedores", "🏫 Cerca de escuela"], 
+            size: "Mediano (Varios sacos)", risks: ["Plagas o roedores", "Cerca de escuela"], 
             supports: 19, recurrence: 5, author: "Carla Navarro",
             vuln: true, ratings: [], cleanedConfirmed: 0
         }
@@ -223,10 +223,10 @@
                         '<small style="color:var(--mut)">' + esc(d.when) + '</small>' +
                     '</div>' +
                     '<b style="font-size:1rem;color:var(--g9)">' + ICON[d.t] + ' ' + esc(d.t) + '</b>' +
-                    '<small style="color:var(--mut)">📍 ' + esc(d.addr) + '</small>' +
+                    '<small style="color:var(--mut)">' + I('pin') + ' ' + esc(d.addr) + '</small>' +
                     '<div style="font-size:.82rem;display:flex;justify-content:space-between;margin-top:4px">' +
                         '<span>Prioridad: <b>' + esc(d.sev) + '</b></span>' +
-                        '<span>👥 ' + (d.supports || 1) + ' respaldos</span>' +
+                        '<span>' + I('users') + ' ' + (d.supports || 1) + ' respaldos</span>' +
                     '</div>' +
                     '<button class="btn btn-sm p" style="justify-content:center;margin-top:6px">Ver detalle completo</button>';
                 card.onclick = function () {
@@ -253,22 +253,22 @@
 
         var phContent = d.photo 
             ? '<img src="' + d.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" alt="Evidencia">' 
-            : '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:48px">' + (ICON[d.t] || "📍") + '</div>';
+            : '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:48px">' + (ICON[d.t] || I('pin')) + '</div>';
 
         // Determinar pasos completados en el timeline de estado (US23)
         var sIdx = d.s === "a" ? 3 : d.s === "p" ? 2 : 1;
         var timelineHtml = 
             '<div class="timeline">' +
                 '<div class="timeline-step ' + (sIdx >= 1 ? (sIdx === 1 ? "current" : "completed") : "") + '">' +
-                    '<div class="timeline-dot">' + (sIdx > 1 ? "✓" : "1") + '</div>' +
+                    '<div class="timeline-dot">' + (sIdx > 1 ? I('check') : "1") + '</div>' +
                     '<span>Pendiente</span>' +
                 '</div>' +
                 '<div class="timeline-step ' + (sIdx >= 2 ? (sIdx === 2 ? "current" : "completed") : "") + '">' +
-                    '<div class="timeline-dot">' + (sIdx > 2 ? "✓" : "2") + '</div>' +
+                    '<div class="timeline-dot">' + (sIdx > 2 ? I('check') : "2") + '</div>' +
                     '<span>En atención</span>' +
                 '</div>' +
                 '<div class="timeline-step ' + (sIdx >= 3 ? "current" : "") + '">' +
-                    '<div class="timeline-dot">' + (sIdx >= 3 ? "✓" : "3") + '</div>' +
+                    '<div class="timeline-dot">' + (sIdx >= 3 ? I('check') : "3") + '</div>' +
                     '<span>Solucionado</span>' +
                 '</div>' +
             '</div>';
@@ -292,8 +292,8 @@
                 '<small style="color:var(--mut)">Toca las estrellas para calificar la labor de la cuadrilla.</small>' +
               '</div>' +
               '<div style="display:flex;gap:8px;margin-top:10px">' +
-                '<button class="btn btn-sm" id="btnCleanOk" style="flex:1;justify-content:center;color:var(--ok)">✓ Sí, fue limpiado (' + (d.cleanedConfirmed || 0) + ')</button>' +
-                '<button class="btn btn-sm" id="btnCleanFail" style="flex:1;justify-content:center;color:var(--red)">✕ Sigue sucio</button>' +
+                '<button class="btn btn-sm" id="btnCleanOk" style="flex:1;justify-content:center;color:var(--ok)">' + I('check') + ' Sí, fue limpiado (' + (d.cleanedConfirmed || 0) + ')</button>' +
+                '<button class="btn btn-sm" id="btnCleanFail" style="flex:1;justify-content:center;color:var(--red)">' + I('x') + ' Sigue sucio</button>' +
               '</div>'
             : '';
 
@@ -303,26 +303,26 @@
         var muniPanelHtml = isMuni
             ? '<div class="muni-panel">' +
                 '<div class="muni-panel-head">' +
-                    '<span>🏛️ GESTIÓN Y DESPACHO MUNICIPAL</span>' +
+                    '<span>' + I('landmark') + ' GESTIÓN Y DESPACHO MUNICIPAL</span>' +
                     '<span class="chip" style="font-size:.68rem;padding:2px 8px">' + esc(curSession.dist || "Municipalidad") + '</span>' +
                 '</div>' +
                 '<small style="color:var(--mut);font-weight:600">1. Cambiar estado de la incidencia en vivo:</small>' +
                 '<div class="muni-status-btns">' +
-                    '<button type="button" class="muni-st-btn ' + (d.s === "c" ? "active-c" : "") + '" data-st="c">🔴 Crítico</button>' +
-                    '<button type="button" class="muni-st-btn ' + (d.s === "p" ? "active-p" : "") + '" data-st="p">🟡 En atención</button>' +
-                    '<button type="button" class="muni-st-btn ' + (d.s === "a" ? "active-a" : "") + '" data-st="a">🟢 Solucionado</button>' +
+                    '<button type="button" class="muni-st-btn ' + (d.s === "c" ? "active-c" : "") + '" data-st="c">' + DOT('c') + ' Crítico</button>' +
+                    '<button type="button" class="muni-st-btn ' + (d.s === "p" ? "active-p" : "") + '" data-st="p">' + DOT('p') + ' En atención</button>' +
+                    '<button type="button" class="muni-st-btn ' + (d.s === "a" ? "active-a" : "") + '" data-st="a">' + DOT('a') + ' Solucionado</button>' +
                 '</div>' +
                 '<small style="color:var(--mut);font-weight:600;margin-top:4px">2. Asignar cuadrilla o unidad operativa:</small>' +
                 '<div style="display:flex;gap:6px">' +
                     '<select id="muniUnitSel" style="margin:0;padding:7px 10px;font-size:.8rem;flex:1">' +
-                        '<option value="Camión Compactador #04 (2 h)">🚛 Camión Compactador #04</option>' +
-                        '<option value="Cuadrilla Bio-Riesgo Sanitario (1 h)">☣️ Cuadrilla Bio-Riesgo</option>' +
-                        '<option value="Maquinaria Pesada / Volquete (4 h)">🚜 Volquete de Desmonte</option>' +
-                        '<option value="Fiscalización Ambiental en ruta">👮 Fiscalización Ambiental</option>' +
+                        '<option value="Camión Compactador #04 (2 h)">Camión Compactador #04</option>' +
+                        '<option value="Cuadrilla Bio-Riesgo Sanitario (1 h)">Cuadrilla Bio-Riesgo</option>' +
+                        '<option value="Maquinaria Pesada / Volquete (4 h)">Volquete de Desmonte</option>' +
+                        '<option value="Fiscalización Ambiental en ruta">Fiscalización Ambiental</option>' +
                     '</select>' +
                     '<button type="button" class="btn btn-sm p" id="muniAssignBtn">Despachar</button>' +
                 '</div>' +
-                '<button type="button" class="btn btn-sm" id="muniOrderBtn" style="justify-content:center;background:#fff">📄 Descargar Orden de Trabajo (Ficha Técnica)</button>' +
+                '<button type="button" class="btn btn-sm" id="muniOrderBtn" style="justify-content:center;background:#fff">' + I('file') + ' Descargar Orden de Trabajo (Ficha Técnica)</button>' +
               '</div>'
             : '';
 
@@ -332,7 +332,7 @@
                 '<small style="color:var(--mut);font-weight:600">' + esc(d.code || ("GA-" + d.id)) + ' · ' + esc(d.when) + '</small>' +
             '</div>' +
             '<h3 style="margin:10px 0 2px">' + esc(d.t) + ' en ' + esc(d.addr.split(",")[0]) + '</h3>' +
-            '<small style="color:var(--mut)">📍 ' + esc(d.addr) + '</small>' +
+            '<small style="color:var(--mut)">' + I('pin') + ' ' + esc(d.addr) + '</small>' +
             timelineHtml +
             '<div class="ph" style="overflow:hidden;height:160px;margin:8px 0">' + phContent + '</div>' +
             '<div class="row"><span>Reportado por: </span><b>' + esc(d.author || "Vecino anónimo") + '</b></div>' +
@@ -345,11 +345,11 @@
             muniPanelHtml +
             ratingSectionHtml +
             '<div style="display:flex; flex-direction:column; gap:8px; margin-top: 12px;">' +
-                '<button class="btn p" id="confirmBtn" style="justify-content:center">🤝 Apoyar reporte (+1 vecino)</button>' +
-                '<a class="btn" id="navExternalBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lng + '" style="justify-content:center;text-decoration:none">🗺️ Navegar con Google Maps / Waze</a>' +
+                '<button class="btn p" id="confirmBtn" style="justify-content:center">' + I('thumbs-up') + ' Apoyar reporte (+1 vecino)</button>' +
+                '<a class="btn" id="navExternalBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lng + '" style="justify-content:center;text-decoration:none">' + I('navigation') + ' Navegar con Google Maps / Waze</a>' +
                 '<div style="display:flex;gap:8px">' +
-                    '<button class="btn" id="shareBtn" style="flex:1;justify-content:center">🔗 Compartir</button>' +
-                    '<button class="btn" id="denounceBtn" style="flex:1;justify-content:center;color:var(--red)">🚩 Denunciar</button>' +
+                    '<button class="btn" id="shareBtn" style="flex:1;justify-content:center">' + I('link') + ' Compartir</button>' +
+                    '<button class="btn" id="denounceBtn" style="flex:1;justify-content:center;color:var(--red)">' + I('flag') + ' Denunciar</button>' +
                 '</div>' +
             '</div>';
 
@@ -414,7 +414,7 @@
             if (d._supported) { toast("Ya has apoyado este reporte anteriormente."); return }
             d.supports = (d.supports || 1) + 1;
             d._supported = true;
-            this.textContent = "✓ Reporte apoyado (+" + d.supports + ")";
+            this.textContent = "Reporte apoyado (+" + d.supports + ")";
             this.disabled = true;
             toast("¡Gracias! Sumaste tu respaldo a esta alerta ambiental (+1)");
             draw();
@@ -462,7 +462,7 @@
         if ($("#btnCleanOk")) {
             $("#btnCleanOk").onclick = function () {
                 d.cleanedConfirmed = (d.cleanedConfirmed || 0) + 1;
-                this.textContent = "✓ Confirmado (" + d.cleanedConfirmed + ")";
+                this.textContent = "Confirmado (" + d.cleanedConfirmed + ")";
                 this.disabled = true;
                 toast("¡Gracias por confirmar que la calle quedó limpia!");
             };
@@ -617,8 +617,8 @@
             if ($("#miMuniPanel")) $("#miMuniPanel").hidden = true;
             menu(false);
         } else {
-            var prefix = s.role === "municipality" ? "🏛️ " : "👤 ";
-            $("#authBtn").textContent = prefix + s.name.split(" ")[0] + " ▾";
+            var prefix = s.role === "municipality" ? "🏛 " : "👤 ";
+            $("#authBtn").textContent = prefix + s.name.split(" ")[0] + " ";
             if ($("#miMuniPanel")) $("#miMuniPanel").hidden = (s.role !== "municipality");
         }
         if (selected) select(selected);
@@ -660,7 +660,7 @@
             }));
             refreshAuth();
             closeAll();
-            toast("🏛️ Modo Gestión Municipal activo: Ahora puedes despachar cuadrillas y cambiar estados en el mapa.");
+            toast("Modo Gestión Municipal activo: Ahora puedes despachar cuadrillas y cambiar estados en el mapa.");
             document.getElementById("mapa").scrollIntoView({ behavior: "smooth" });
             select(selected || 2);
         };
@@ -677,7 +677,7 @@
             setViewMode("map");
             draw();
             document.getElementById("mapa").scrollIntoView({ behavior: "smooth" });
-            toast("🏛️ Filtrando puntos críticos prioritarios para despacho de cuadrilla");
+            toast("Filtrando puntos críticos prioritarios para despacho de cuadrilla");
         };
     }
 
@@ -719,7 +719,7 @@
                                 '<small>' + esc(d.code || ("GA-" + d.id)) + '</small>' +
                             '</div>' +
                             '<b>' + ICON[d.t] + ' ' + esc(d.t) + '</b>' +
-                            '<small>📍 ' + esc(d.addr) + '</small>' +
+                            '<small>' + I('pin') + ' ' + esc(d.addr) + '</small>' +
                             '<small>' + esc(ago(d.ts || Date.now())) + ' · +' + (d.supports || 1) + ' apoyos</small>' +
                             '<div style="display:flex;gap:8px;margin-top:6px">' +
                                 '<button class="btn btn-sm p btnLocateMine" data-id="' + d.id + '">Ver en el mapa</button>' +
@@ -799,7 +799,7 @@
         }));
         refreshAuth();
         closeAll();
-        toast(activeRole === "municipality" ? "🏛️ Sesión municipal iniciada (" + activeDist + ")" : "Hola, " + u[mail].name.split(" ")[0] + " 👋");
+        toast(activeRole === "municipality" ? "Sesión municipal iniciada (" + activeDist + ")" : "Hola, " + u[mail].name.split(" ")[0] + " ");
         if (openAuth.after) { var f = openAuth.after; openAuth.after = null; f() }
     };
     refreshAuth();
@@ -858,12 +858,12 @@
         var b = this;
         navigator.geolocation.getCurrentPosition(
             function (p) {
-                b.textContent = "📍 Usar mi ubicación actual";
+                b.textContent = "Usar mi ubicación actual";
                 pick.setView([p.coords.latitude, p.coords.longitude], 17);
                 setPt(p.coords.latitude, p.coords.longitude);
             },
             function () {
-                b.textContent = "📍 Usar mi ubicación actual";
+                b.textContent = "Usar mi ubicación actual";
                 $("#repErr").textContent = "No pudimos obtener tu ubicación. Toca el mapa para marcarla manualmente.";
             },
             { enableHighAccuracy: true, timeout: 8000 }
@@ -962,10 +962,10 @@
         
         // Recopilar riesgos marcados (US07)
         var selectedRisks = [];
-        if ($("#riskPlagas").checked) selectedRisks.push("🐀 Plagas/Vectores");
-        if ($("#riskOlores").checked) selectedRisks.push("🦨 Malos olores");
-        if ($("#riskColegio").checked) selectedRisks.push("🏫 Cerca de escuela");
-        if ($("#riskSanitario").checked) selectedRisks.push("⚠️ Riesgo sanitario");
+        if ($("#riskPlagas").checked) selectedRisks.push("Plagas/Vectores");
+        if ($("#riskOlores").checked) selectedRisks.push("Malos olores");
+        if ($("#riskColegio").checked) selectedRisks.push("Cerca de escuela");
+        if ($("#riskSanitario").checked) selectedRisks.push("Riesgo sanitario");
 
         var evalRes = evaluateIaSeverity();
 
@@ -994,10 +994,10 @@
         var isAnon = $("#rAnon").checked;
 
         var selectedRisks = [];
-        if ($("#riskPlagas").checked) selectedRisks.push("🐀 Plagas/Vectores");
-        if ($("#riskOlores").checked) selectedRisks.push("🦨 Malos olores");
-        if ($("#riskColegio").checked) selectedRisks.push("🏫 Cerca de escuela");
-        if ($("#riskSanitario").checked) selectedRisks.push("⚠️ Riesgo sanitario");
+        if ($("#riskPlagas").checked) selectedRisks.push("Plagas/Vectores");
+        if ($("#riskOlores").checked) selectedRisks.push("Malos olores");
+        if ($("#riskColegio").checked) selectedRisks.push("Cerca de escuela");
+        if ($("#riskSanitario").checked) selectedRisks.push("Riesgo sanitario");
 
         var newCode = "GA-2026-" + Math.floor(1000 + Math.random() * 9000);
         var sUser = session();
@@ -1025,7 +1025,7 @@
             supports: 1,
             recurrence: 1,
             author: isAnon ? "Vecino anónimo" : (sUser.name || "Ciudadano"),
-            vuln: selectedRisks.indexOf("🏫 Cerca de escuela") !== -1,
+            vuln: selectedRisks.indexOf("Cerca de escuela") !== -1,
             ratings: [],
             cleanedConfirmed: 0,
             owner: sUser.mail,
@@ -1100,12 +1100,12 @@
                             '<span class="chip" style="background:#e8f7ee;color:var(--g7)">Actor comunitario certificado</span>' +
                             '<h3 style="font-size:1.15rem;margin:12px 0 6px">' + esc(act.title) + '</h3>' +
                             '<div class="act-meta">' +
-                                '<span>📅 ' + esc(act.date) + '</span>' +
+                                '<span>' + I('calendar') + ' ' + esc(act.date) + '</span>' +
                             '</div>' +
-                            '<small style="color:var(--mut)">📍 ' + esc(act.loc) + '<br>Convoca: <b>' + esc(act.org) + '</b></small>' +
+                            '<small style="color:var(--mut)">' + I('pin') + ' ' + esc(act.loc) + '<br>Convoca: <b>' + esc(act.org) + '</b></small>' +
                         '</div>' +
                         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px solid var(--line);padding-top:14px">' +
-                            '<span style="font-size:.84rem;font-weight:700;color:var(--g7)">👥 <span id="attCount-' + idx + '">' + act.attendees + '</span> inscritos</span>' +
+                            '<span style="font-size:.84rem;font-weight:700;color:var(--g7)">' + I('users') + ' <span id="attCount-' + idx + '">' + act.attendees + '</span> inscritos</span>' +
                             '<button class="btn btn-sm p btnAttend" data-idx="' + idx + '">Voy a asistir</button>' +
                         '</div>' +
                    '</div>';
@@ -1124,7 +1124,7 @@
                 } else {
                     activitiesData[idx].attendees++;
                     this.dataset.joined = "true";
-                    this.textContent = "✓ Asistiré";
+                    this.textContent = "Asistiré";
                     this.classList.remove("p");
                     toast("¡Confirmaste tu asistencia! Te enviaremos un recordatorio 24h antes.");
                 }
@@ -1188,7 +1188,331 @@
         revealObserver.observe(el); 
     });
 
+    // ==========================================
+    // INTERNACIONALIZACIÓN (i18n: Español / Inglés)
+    // ==========================================
+    var I18N = {
+        es: {
+            skip_main: "Saltar al contenido principal",
+            nav_how: "Cómo funciona",
+            nav_map: "Mapa",
+            nav_comm: "Comunidad",
+            nav_mission: "Misión",
+            nav_login: "Iniciar sesión",
+            menu_report: "Generar reporte",
+            menu_mine: "Ver mis reportes",
+            menu_logout: "Cerrar sesión",
+            a11y_title: "Accesibilidad e Inclusión",
+            a11y_contrast: "Alto contraste",
+            a11y_font_up: "Aumentar texto (A+)",
+            a11y_font_reset: "Texto normal (A)",
+            a11y_motion: "Reducir animaciones",
+            hero_chip: "Mapa ciudadano en vivo",
+            hero_title: "Ciudades más limpias, comunidades más fuertes",
+            hero_desc: "Captura el foco de contaminación desde tu dispositivo móvil. Nuestra Inteligencia Artificial clasifica el residuo y geolocaliza la incidencia en tiempo real para optimizar la respuesta municipal.",
+            hero_btn_report: "Reportar problema ambiental",
+            hero_btn_map: "Explorar mapa",
+            hero_live_badge: "NUEVO REPORTE · JUSTO AHORA",
+            hero_live_title: "Plásticos y PET en Av. San Marcos",
+            hero_live_sev: "Severidad media",
+            hero_live_conf: "Confianza de la IA: 90.7%",
+            st_critical: "Crítico",
+            st_process: "En proceso",
+            st_done: "Atendido",
+            stat_reports: "Reportes realizados",
+            stat_zones: "Zonas monitoreadas",
+            stat_time: "Menos tiempo de respuesta",
+            how_chip: "Simple, transparente y efectivo",
+            how_title: "Cuatro pasos, de tu celular a la calle limpia",
+            how_s1_t: "Reporta",
+            how_s1_d: "Captura una fotografía del residuo en segundos; tu geolocalización precisa se asocia automáticamente.",
+            how_s2_t: "Clasificación IA",
+            how_s2_d: "Modelos de visión por computadora reconocen el tipo de residuo, estiman su volumen y nivel de severidad.",
+            how_s3_t: "Publicación abierta",
+            how_s3_d: "La incidencia se publica en el mapa telegráfico en vivo accesible para toda la comunidad.",
+            how_s4_t: "Resolución ágil",
+            how_s4_d: "La municipalidad programa cuadrillas de recojo prioritarias y los vecinos comprueban la atención del foco.",
+            band_kilos: "Kilos de basura recogidos",
+            band_poll: "Contaminación disminuida",
+            seg_chip: "Impacto compartido y valor mutuo",
+            seg_title: "Segmentos objetivo: Un mismo mapa, dos formas de transformar la ciudad",
+            seg_c1_t: "Para Ciudadanos y Comunidades Vecinales",
+            seg_c1_d: "Empoderamiento directo y participación cívica sin intermediarios burocráticos. Los vecinos cuentan con un canal transparente donde verificar en tiempo real los tiempos de atención municipal.",
+            seg_c1_b1: "Registro fotográfico georreferenciado e inmutable",
+            seg_c1_b2: "Notificaciones sobre el estado y resolución de la alerta",
+            seg_c1_b3: "Mayor rendición de cuentas y entornos limpios",
+            seg_c2_t: "Para Municipalidades y Entidades de Limpieza Pública",
+            seg_c2_d: "Gestión operativa basada en datos analíticos e inteligencia artificial. Las autoridades optimizan rutas de camiones recolectores, priorizan focos infecciosos urgentes y reducen costos operativos.",
+            seg_c2_b1: "Hasta 35% de ahorro en costos logísticos de saneamiento",
+            seg_c2_b2: "Reducción del 68% en tiempos de respuesta operativa",
+            seg_c2_b3: "Tablero centralizado de telemetría e incidencias urbanas",
+            tech_chip: "Tecnología cívica de precisión",
+            tech_title: "Inteligencia artificial para un ecosistema urbano sostenible",
+            tech_desc: "Nuestros algoritmos analizan el tipo de residuo, estimación de masa y prioridad sanitaria para acelerar la toma de decisiones:",
+            tech_c1_t: "Plásticos y PET",
+            tech_c1_d: "Detecta acumulación de botellas y envases reciclables para derivación a asociaciones de recicladores.",
+            tech_c2_t: "Residuos Orgánicos",
+            tech_c2_d: "Identifica materia en descomposición y riesgo de lixiviados para recojo prioritario antes de emitir gases nocivos.",
+            tech_c3_t: "Escombros y Desmonte",
+            tech_c3_d: "Calcula volumen aproximado y necesidad de maquinaria pesada o volquetes para limpieza expedita.",
+            tech_c4_t: "Foco Infeccioso",
+            tech_c4_d: "Evalúa peligro por vectores de transmisión, malos olores y proximidad a escuelas o centros de salud.",
+            map_chip: "Telemetría ciudadana en tiempo real",
+            map_title: "Explorador interactivo de incidencias",
+            map_desc: "Selecciona un punto en el mapa o busca por distrito para inspeccionar el diagnóstico de IA, severidad y estado.",
+            cnt_crit: "Críticos:",
+            cnt_proc: "En atención:",
+            cnt_done: "Solucionados:",
+            map_search_ph: "Buscar por distrito o calle (ej. San Isidro, Miraflores)...",
+            filter_all_types: "Todos los residuos",
+            btn_vuln: "Zonas vulnerables",
+            btn_heat: "Concentración",
+            btn_view_map: "Mapa",
+            btn_view_list: "Lista",
+            tab_all: "Todos",
+            act_chip: "Acción comunitaria directa",
+            act_title: "Jornadas de limpieza y recuperación ambiental",
+            act_desc: "Organizaciones vecinales convocan a ciudadanos para limpiar y erradicar puntos críticos de forma solidaria.",
+            rank_chip: "Liderazgo ciudadano",
+            rank_title: "Vecinos destacados del mes",
+            rank_desc: "Reconocimiento a los miembros de la comunidad que más reportes validan y respaldan activamente en sus barrios.",
+            rank_th_pos: "Puesto",
+            rank_th_user: "Vecino(a)",
+            rank_th_dist: "Distrito",
+            rank_th_rep: "Reportes generados",
+            rank_th_sup: "Respaldos comunitarios",
+            rank_th_badge: "Insignia",
+            mis_chip1: "Nuestra misión",
+            mis_t1: "Empoderamiento cívico y eficiencia municipal",
+            mis_d1: "Brindar a la ciudadanía una plataforma móvil colaborativa que transforme la indignación ciudadana ante la basura en acción resolutiva transparente, dotando a los municipios de analítica territorial precisa.",
+            mis_chip2: "Visión Sostenible",
+            mis_t2: "Ciudades inteligentes con huella positiva",
+            mis_d2: "Consolidar la plataforma cívica referente en gestión ambiental y mitigación de huella ecológica a nivel nacional, promoviendo la transición hacia ciudades inteligentes y carbono neutrales.",
+            test_title: "Testimonios de nuestra comunidad",
+            test_q1: "“Antes enviábamos fotos a grupos vecinales o reclamos que quedaban olvidados. Con GreenAlert veo el marcador cambiar de color cuando la cuadrilla recoge los desperdicios.”",
+            test_r1: "Vecina - Centro Histórico",
+            test_q2: "“La clasificación de severidad nos permite planificar los turnos matutinos con criterio de urgencia sanitaria, evitando viajes innecesarios y optimizando combustible.”",
+            test_r2: "Gerencia de Gestión Ambiental Municipal",
+            test_q3: "“La visibilidad colectiva de los puntos críticos fomenta la corresponsabilidad. Todos los vecinos podemos monitorear el cuidado de nuestras áreas verdes.”",
+            test_r3: "Voluntaria ambiental",
+            faq_chip: "Centro de ayuda y transparencia",
+            faq_title: "Preguntas Frecuentes",
+            faq_desc: "Conoce cómo opera la plataforma, tiempos de respuesta municipal y cómo protegemos tu privacidad.",
+            faq_q1: "¿Cómo se entera la municipalidad de mi reporte?",
+            faq_a1: "GreenAlert sincroniza en tiempo real los incidentes geolocalizados en el mapa telegráfico municipal, priorizando según el diagnóstico de severidad emitido por la IA para el despacho de cuadrillas.",
+            faq_q2: "¿Qué ocurre si reporto de forma anónima?",
+            faq_a2: "Tu privacidad está 100% protegida. Al activar 'Ocultar mis datos', tu nombre y correo se mantienen privados en el mapa y en la ficha pública, mostrándote únicamente como 'Vecino anónimo'.",
+            faq_q3: "¿Cómo evalúa la Inteligencia Artificial la severidad de los residuos?",
+            faq_a3: "El algoritmo analiza el volumen volumétrico aproximado, el tipo de residuo y riesgos sanitarios adicionales como lixiviados, plagas o cercanía a escuelas, asignando prioridad Alta, Media o Baja automáticamente.",
+            faq_q4: "¿Puedo dar seguimiento a los reportes que he realizado?",
+            faq_a4: "Sí. En la sección 'Ver mis reportes' cuentas con una línea de tiempo dinámica que te indica si tu alerta está Pendiente, En atención por la cuadrilla o Solucionada y verificada.",
+            cta_chip: "Tu calle también cuenta",
+            cta_title: "¿Identificaste un foco de contaminación en tu distrito?",
+            cta_desc: "Actúa de inmediato. Con GreenAlert, tu cámara activa un informe clasificado que se sincroniza con el mapa y notifica a las autoridades correspondientes.",
+            cta_btn_new: "Iniciar nuevo reporte ahora",
+            cta_btn_mine: "Ver mis reportes",
+            footer_copy: "© 2026 GreenAlert — Proyecto de Interacción Humano-Computador (IHC). Todos los derechos reservados."
+        },
+        en: {
+            skip_main: "Skip to main content",
+            nav_how: "How it works",
+            nav_map: "Live Map",
+            nav_comm: "Community",
+            nav_mission: "Mission",
+            nav_login: "Sign in",
+            menu_report: "New report",
+            menu_mine: "My reports",
+            menu_logout: "Sign out",
+            a11y_title: "Accessibility & Inclusion",
+            a11y_contrast: "High contrast mode",
+            a11y_font_up: "Increase font size (A+)",
+            a11y_font_reset: "Default font size (A)",
+            a11y_motion: "Reduce animations",
+            hero_chip: "Live Citizen Telemetry Map",
+            hero_title: "Cleaner cities, stronger communities",
+            hero_desc: "Capture urban pollution hotspots from your phone. Our Artificial Intelligence classifies the waste and geolocates the incident in real time to optimize municipal response.",
+            hero_btn_report: "Report environmental issue",
+            hero_btn_map: "Explore live map",
+            hero_live_badge: "NEW REPORT · JUST NOW",
+            hero_live_title: "Plastics & PET on San Marcos Ave.",
+            hero_live_sev: "Medium severity",
+            hero_live_conf: "AI Confidence: 90.7%",
+            st_critical: "Critical",
+            st_process: "In progress",
+            st_done: "Resolved",
+            stat_reports: "Reports submitted",
+            stat_zones: "Monitored zones",
+            stat_time: "Faster response time",
+            how_chip: "Simple, transparent & effective",
+            how_title: "Four steps, from your phone to a clean street",
+            how_s1_t: "Report",
+            how_s1_d: "Take a photo of the waste in seconds; your accurate GPS location is attached automatically.",
+            how_s2_t: "AI Classification",
+            how_s2_d: "Computer vision models recognize the waste category, estimate volume, and calculate severity level.",
+            how_s3_t: "Open Publication",
+            how_s3_d: "The incident is published on the live public telemetry map accessible to the entire community.",
+            how_s4_t: "Agile Resolution",
+            how_s4_d: "The municipality dispatches priority cleanup crews while neighbors track real-time resolution.",
+            band_kilos: "Kilos of waste collected",
+            band_poll: "Pollution reduced",
+            seg_chip: "Shared impact & mutual value",
+            seg_title: "Target Segments: One map, two ways to transform the city",
+            seg_c1_t: "For Citizens & Neighborhood Communities",
+            seg_c1_d: "Direct empowerment and civic participation without bureaucratic delays. Neighbors get a transparent channel to verify municipal response times in real time.",
+            seg_c1_b1: "Georeferenced and immutable photographic evidence",
+            seg_c1_b2: "Live status notifications and resolution tracking",
+            seg_c1_b3: "Greater public accountability and cleaner streets",
+            seg_c2_t: "For Municipalities & Public Sanitation Agencies",
+            seg_c2_d: "Data-driven operational management powered by AI. Authorities optimize collection truck routes, prioritize urgent bio-hazards, and cut operational costs.",
+            seg_c2_b1: "Up to 35% savings in sanitation logistics costs",
+            seg_c2_b2: "68% reduction in operational response times",
+            seg_c2_b3: "Centralized urban incident & telemetry dashboard",
+            tech_chip: "Precision civic technology",
+            tech_title: "Artificial Intelligence for a sustainable urban ecosystem",
+            tech_desc: "Our algorithms analyze waste category, estimated mass, and sanitary priority to accelerate decision-making:",
+            tech_c1_t: "Plastics & PET",
+            tech_c1_d: "Detects recyclable bottle and polymer accumulation for routing to local recycler associations.",
+            tech_c2_t: "Organic Waste",
+            tech_c2_d: "Identifies decomposing matter and leachate risks for priority collection before emitting noxious gases.",
+            tech_c3_t: "Debris & Rubble",
+            tech_c3_d: "Calculates approximate volume and heavy machinery requirements for rapid street clearance.",
+            tech_c4_t: "Infectious Hotspot",
+            tech_c4_d: "Evaluates biological vector hazards, strong odors, and proximity to schools or healthcare centers.",
+            map_chip: "Real-time citizen telemetry",
+            map_title: "Interactive Incident Explorer",
+            map_desc: "Select a pin on the map or search by district to inspect AI diagnostics, severity, and resolution status.",
+            cnt_crit: "Critical:",
+            cnt_proc: "In progress:",
+            cnt_done: "Resolved:",
+            map_search_ph: "Search by district or street (e.g. San Isidro, Miraflores)...",
+            filter_all_types: "All waste types",
+            btn_vuln: "Vulnerable zones",
+            btn_heat: "Heatmap",
+            btn_view_map: "Map",
+            btn_view_list: "List",
+            tab_all: "All",
+            act_chip: "Direct community action",
+            act_title: "Community Cleanup & Environmental Recovery Days",
+            act_desc: "Neighborhood organizations rally citizens to clean up and eradicate critical waste hotspots together.",
+            rank_chip: "Citizen leadership",
+            rank_title: "Top Active Neighbors of the Month",
+            rank_desc: "Recognizing community members who actively validate and support environmental reports in their districts.",
+            rank_th_pos: "Rank",
+            rank_th_user: "Neighbor",
+            rank_th_dist: "District",
+            rank_th_rep: "Reports created",
+            rank_th_sup: "Community supports",
+            rank_th_badge: "Badge",
+            mis_chip1: "Our Mission",
+            mis_t1: "Civic empowerment & municipal efficiency",
+            mis_d1: "Provide citizens with a collaborative mobile platform that turns environmental concern into transparent action, equipping municipalities with precise territorial analytics.",
+            mis_chip2: "Sustainable Vision",
+            mis_t2: "Smart cities with a positive footprint",
+            mis_d2: "Consolidate the leading civic platform for environmental management and ecological footprint mitigation nationwide, driving the transition toward smart, carbon-neutral cities.",
+            test_title: "What our community says",
+            test_q1: "“We used to send photos to neighborhood chats that went ignored. With GreenAlert I can see the pin change color when the crew collects the waste.”",
+            test_r1: "Neighbor - Historic Center",
+            test_q2: "“Severity classification lets us plan morning truck shifts based on sanitary urgency, avoiding unnecessary trips and saving fuel.”",
+            test_r2: "Municipal Environmental Management",
+            test_q3: "“Collective visibility of critical hotspots fosters shared responsibility. Every neighbor can monitor the care of our green areas.”",
+            test_r3: "Environmental Volunteer",
+            faq_chip: "Help & transparency center",
+            faq_title: "Frequently Asked Questions",
+            faq_desc: "Learn how the platform operates, municipal response times, and how we protect your privacy.",
+            faq_q1: "How does the municipality learn about my report?",
+            faq_a1: "GreenAlert synchronizes geolocated incidents in real time on the municipal telemetry dashboard, prioritizing crew dispatch according to AI severity diagnostics.",
+            faq_q2: "What happens if I report anonymously?",
+            faq_a2: "Your privacy is 100% protected. When you check 'Hide my personal data', your name and email remain private on the public map, displaying only 'Anonymous neighbor'.",
+            faq_q3: "How does Artificial Intelligence evaluate waste severity?",
+            faq_a3: "The algorithm analyzes estimated volume, waste category, and sanitary hazards such as leachates, pests, or proximity to schools, automatically assigning High, Medium, or Low priority.",
+            faq_q4: "Can I track the reports I have submitted?",
+            faq_a4: "Yes. Under 'My reports' you have a dynamic timeline showing whether your alert is Pending, In Progress by a municipal crew, or Resolved and verified.",
+            cta_chip: "Your street matters too",
+            cta_title: "Spotted a pollution hotspot in your district?",
+            cta_desc: "Take action immediately. With GreenAlert, your camera triggers a classified report that syncs with the live map and alerts local authorities.",
+            cta_btn_new: "Start a new report now",
+            cta_btn_mine: "View my reports",
+            footer_copy: "© 2026 GreenAlert — Human-Computer Interaction (HCI) Project. All rights reserved."
+        }
+    };
+
+    var currentLang = store.get("ga_lang") || "es";
+
+    function applyLanguage(lang) {
+        currentLang = (lang === "en") ? "en" : "es";
+        store.set("ga_lang", currentLang);
+        document.documentElement.lang = currentLang;
+        var dict = I18N[currentLang];
+
+        if ($("#langLabel")) $("#langLabel").textContent = currentLang === "es" ? "EN" : "ES";
+
+        $$("[data-i18n]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            if (key === "nav_login" && session()) return;
+            if (dict[key]) el.textContent = dict[key];
+        });
+
+        $$("[data-i18n-placeholder]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-placeholder");
+            if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+    }
+
+    if ($("#langBtn")) {
+        $("#langBtn").onclick = function () {
+            var next = currentLang === "es" ? "en" : "es";
+            applyLanguage(next);
+            toast(next === "en" ? "Language switched to English (i18n)" : "Idioma cambiado a Español (i18n)");
+        };
+    }
+
+    // ==========================================
+    // ACCESIBILIDAD E INCLUSIÓN (a11y)
+    // ==========================================
+    var a11yMenuEl = $("#a11yMenu");
+    if ($("#a11yBtn") && a11yMenuEl) {
+        $("#a11yBtn").onclick = function (e) {
+            e.stopPropagation();
+            var isHidden = a11yMenuEl.hidden;
+            menu(false);
+            a11yMenuEl.hidden = !isHidden;
+            $("#a11yBtn").setAttribute("aria-expanded", String(isHidden));
+        };
+        document.addEventListener("click", function () { a11yMenuEl.hidden = true; });
+    }
+
+    var fontScale = 100;
+    if ($("#a11yContrast")) {
+        $("#a11yContrast").onclick = function () {
+            var active = document.body.classList.toggle("high-contrast");
+            toast(active ? "Modo de alto contraste activado" : "Modo de contraste estándar");
+        };
+    }
+    if ($("#a11yFontUp")) {
+        $("#a11yFontUp").onclick = function (e) {
+            e.stopPropagation();
+            fontScale = fontScale >= 120 ? 100 : fontScale + 10;
+            document.documentElement.style.fontSize = fontScale + "%";
+            toast("Tamaño de fuente: " + fontScale + "%");
+        };
+    }
+    if ($("#a11yFontReset")) {
+        $("#a11yFontReset").onclick = function (e) {
+            e.stopPropagation();
+            fontScale = 100;
+            document.documentElement.style.fontSize = "100%";
+            toast("Tamaño de fuente restablecido (100%)");
+        };
+    }
+    if ($("#a11yMotion")) {
+        $("#a11yMotion").onclick = function () {
+            var active = document.body.classList.toggle("reduce-motion");
+            toast(active ? "Animaciones reducidas (Accesibilidad)" : "Animaciones estándar activadas");
+        };
+    }
+
     // Inicialización de componentes al cargar la página
+    applyLanguage(currentLang);
     draw();
     select(1);
     renderActivities();

@@ -1400,6 +1400,97 @@ textarea {
     border-color: var(--ok);
 }
 
+/* ==========================================
+   ACCESIBILIDAD E INCLUSIÓN (WCAG / a11y)
+   ========================================== */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background: var(--g9);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    z-index: 9999;
+    transition: top .2s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+    outline: 3px solid var(--yel);
+}
+
+.a11y-menu {
+    min-width: 220px;
+}
+
+.a11y-title {
+    font-size: .75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mut);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+}
+
+/* Modo Alto Contraste Accesible */
+body.high-contrast {
+    --bg: #0b1410;
+    --g0: #12211a;
+    --g1: #1b3528;
+    --g9: #72f1b8;
+    --g7: #4be39d;
+    --g5: #25d084;
+    --ink: #f2f9f5;
+    --mut: #b5cec0;
+    --line: #284637;
+    background: #0b1410;
+    color: #f2f9f5;
+}
+
+body.high-contrast .header,
+body.high-contrast .card,
+body.high-contrast .act-card,
+body.high-contrast .incident-card,
+body.high-contrast .modal,
+body.high-contrast .panel,
+body.high-contrast .faq-item,
+body.high-contrast .rank-table,
+body.high-contrast .btn,
+body.high-contrast .tool-toggle,
+body.high-contrast .counter-pill,
+body.high-contrast .search-box,
+body.high-contrast .filter-select,
+body.high-contrast .umenu {
+    background: #12211a;
+    color: #f2f9f5;
+    border-color: #2c523f;
+}
+
+body.high-contrast .btn.p,
+body.high-contrast .tool-toggle.active {
+    background: #25d084;
+    color: #07120d;
+    border-color: #25d084;
+}
+
+body.high-contrast .muni-panel {
+    background: #162b21;
+    border-color: #25d084;
+}
+
+/* Modo Reducción de Animaciones bajo demanda */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
     .hero, .xgrid, .two, .cta {
@@ -1457,4 +1548,116 @@ textarea {
         transition: none !important;
         scroll-behavior: auto !important;
     }
+}
+/* ==========================================
+   ICONOS SVG (línea simple, estilo Iconography / Lucide)
+   ========================================== */
+.i {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.2em;
+    flex-shrink: 0;
+}
+
+.ic {
+    color: var(--g7);
+}
+
+.ic .i {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+.umenu button .i {
+    margin-right: 8px;
+    color: var(--g7);
+}
+
+.umenu button:last-child .i {
+    color: inherit;
+}
+
+.tool-toggle .i,
+.role-btn .i,
+.btn .i,
+.risk-label .i {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+#a11yBtn,
+#langBtn {
+    padding: 8px 10px;
+    border-radius: 99px;
+}
+
+#a11yBtn .i,
+#langBtn .i {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.burger .i {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.faq-q span.arrow .i {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.timeline-dot .i {
+    width: .9rem;
+    height: .9rem;
+    stroke-width: 3;
+}
+
+.ok .i {
+    margin-right: 4px;
+    color: var(--g7);
+}
+
+/* Punto de estado (reemplaza círculos de emoji) */
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: 1px;
+}
+
+.dot-c { background: var(--red); }
+.dot-p { background: var(--yel); }
+.dot-a { background: var(--ok); }
+
+/* Insignias numéricas del ranking */
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: .8rem;
+    font-weight: 800;
+    background: var(--g1);
+    color: var(--g9);
+}
+
+.rank-badge.r1 { background: #f5b400; color: #3b2a00; }
+.rank-badge.r2 { background: #cfd8d3; color: #26332c; }
+.rank-badge.r3 { background: #e6a97a; color: #3d2410; }
+
+body.high-contrast .ic,
+body.high-contrast .umenu button .i {
+    color: #72f1b8;
 }
