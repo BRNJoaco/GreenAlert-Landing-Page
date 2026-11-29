@@ -14,7 +14,21 @@
 
     var COL = { c: "#e5384f", p: "#f5b400", a: "#0f9d58" };
     var ST = { c: "Crítico", p: "En atención", a: "Solucionado" };
-    var ICON = { "Plásticos y PET": "🧴", "Orgánicos": "🍂", "Escombros": "🧱", "Foco infeccioso": "⚠" };
+
+    // Iconos vectoriales minimalistas (estilo Iconography de Figma / Lucide)
+    function I(name, cls) {
+        return '<svg class="i' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+    }
+    function DOT(s) {
+        return '<span class="dot dot-' + s + '"></span>';
+    }
+
+    var ICON = {
+        "Plásticos y PET": I("bottle"),
+        "Orgánicos": I("leaf"),
+        "Escombros": I("layers"),
+        "Foco infeccioso": I("alert")
+    };
     var CENTER = [-12.0977, -77.0365];
 
     // Almacenamiento local con respaldo en memoria
@@ -336,7 +350,7 @@
             timelineHtml +
             '<div class="ph" style="overflow:hidden;height:160px;margin:8px 0">' + phContent + '</div>' +
             '<div class="row"><span>Reportado por: </span><b>' + esc(d.author || "Vecino anónimo") + '</b></div>' +
-            '<div class="row"><span>Severidad / Prioridad: </span><b style="color:' + COL[d.s] + '">● ' + esc(d.sev) + ' (IA ' + d.conf + '%)</b></div>' +
+            '<div class="row"><span>Severidad / Prioridad: </span><b style="color:' + COL[d.s] + '">' + DOT(d.s) + ' ' + esc(d.sev) + ' (IA ' + d.conf + '%)</b></div>' +
             '<div class="row"><span>Tamaño acumulado: </span><b>' + esc(d.size || "Mediano") + '</b></div>' +
             '<div class="row"><span>Estado / Cuadrilla: </span><b>' + esc(d.eta || "Pendiente") + '</b></div>' +
             '<div class="row"><span>Recurrencia (30 días): </span><b>Reportado ' + (d.recurrence || 1) + ' veces</b></div>' +
@@ -617,8 +631,8 @@
             if ($("#miMuniPanel")) $("#miMuniPanel").hidden = true;
             menu(false);
         } else {
-            var prefix = s.role === "municipality" ? "🏛 " : "👤 ";
-            $("#authBtn").textContent = prefix + s.name.split(" ")[0] + " ";
+            var prefix = I(s.role === "municipality" ? "landmark" : "user") + " ";
+            $("#authBtn").innerHTML = prefix + esc(s.name.split(" ")[0]) + " ▾";
             if ($("#miMuniPanel")) $("#miMuniPanel").hidden = (s.role !== "municipality");
         }
         if (selected) select(selected);
@@ -854,16 +868,15 @@
     // Geolocalización del navegador (US03)
     $("#locBtn").onclick = function () {
         if (!navigator.geolocation) { $("#repErr").textContent = "Tu navegador no permite geolocalización. Toca el mapa."; return }
-        this.textContent = "Buscando…";
-        var b = this;
+        if ($("#locLabel")) $("#locLabel").textContent = "Buscando…";
         navigator.geolocation.getCurrentPosition(
             function (p) {
-                b.textContent = "Usar mi ubicación actual";
+                if ($("#locLabel")) $("#locLabel").textContent = "Usar mi ubicación actual";
                 pick.setView([p.coords.latitude, p.coords.longitude], 17);
                 setPt(p.coords.latitude, p.coords.longitude);
             },
             function () {
-                b.textContent = "Usar mi ubicación actual";
+                if ($("#locLabel")) $("#locLabel").textContent = "Usar mi ubicación actual";
                 $("#repErr").textContent = "No pudimos obtener tu ubicación. Toca el mapa para marcarla manualmente.";
             },
             { enableHighAccuracy: true, timeout: 8000 }
@@ -1145,10 +1158,10 @@
     function renderRanking() {
         var tbody = $("#rankBody");
         if (!tbody) return;
-        var medals = ["🥇", "🥈", "🥉", "4°", "5°"];
+        var medals = ["1", "2", "3", "4", "5"];
         tbody.innerHTML = rankData.map(function (u, i) {
             return '<tr>' +
-                        '<td class="medal">' + medals[i] + '</td>' +
+                        '<td class="medal"><span class="rank-badge r' + (i + 1) + '">' + medals[i] + '</span></td>' +
                         '<td><b>' + esc(u.name) + '</b></td>' +
                         '<td>' + esc(u.dist) + '</td>' +
                         '<td>' + u.reports + ' reportes</td>' +
@@ -1438,6 +1451,21 @@
 
     var currentLang = store.get("ga_lang") || "es";
 
+    // Actualiza el texto de un elemento preservando sus iconos SVG laterales
+    function setLabel(el, text) {
+        var kids = Array.prototype.slice.call(el.childNodes);
+        var lead = [], trail = [], seenText = false;
+        kids.forEach(function (n) {
+            if (n.nodeType === 3 && n.textContent.trim()) { seenText = true; }
+            else if (n.nodeType === 1 && n.tagName.toLowerCase() === "svg") { (seenText ? trail : lead).push(n); }
+        });
+        if (!lead.length && !trail.length) { el.textContent = text; return; }
+        el.textContent = "";
+        lead.forEach(function (n) { el.appendChild(n); });
+        el.appendChild(document.createTextNode((lead.length ? " " : "") + text + (trail.length ? " " : "")));
+        trail.forEach(function (n) { el.appendChild(n); });
+    }
+
     function applyLanguage(lang) {
         currentLang = (lang === "en") ? "en" : "es";
         store.set("ga_lang", currentLang);
@@ -1449,7 +1477,7 @@
         $$("[data-i18n]").forEach(function (el) {
             var key = el.getAttribute("data-i18n");
             if (key === "nav_login" && session()) return;
-            if (dict[key]) el.textContent = dict[key];
+            if (dict[key]) setLabel(el, dict[key]);
         });
 
         $$("[data-i18n-placeholder]").forEach(function (el) {

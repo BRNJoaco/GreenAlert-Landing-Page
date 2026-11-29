@@ -8,17 +8,16 @@ El repositorio sigue una arquitectura organizada y desacoplada para proyectos fr
 
 ```text
 GreenAlert-Landing-Page/
-├── README.md                      # Documentación completa del proyecto
-├── favicon.ico                    # Favicon principal en la raíz
-├── public/                        # Carpeta principal del proyecto y archivos HTML
-│   ├── favicon.ico                # Favicon para el despliegue del sitio público
-│   ├── index.html                 # Página de aterrizaje (Landing Page) interactiva
-│   └── assets/                    # Carpeta de recursos y activos multimedia
-│       ├── styles/                # Hojas de estilo en cascada (.css)
-│       │   └── styles.css         # Estilos globales, diseño responsive y tema
-│       ├── images/                # Recursos gráficos e imágenes (.jpg, .png, etc.)
-│       │   └── logo.jpg           # Logotipo oficial de GreenAlert
-│       └── scripts/               # Lógica interactiva en JavaScript (.js)
-│           └── main.js            # Controladores del mapa, modales, IA simulada y auth
+├── README.md                      # Documentación del proyecto
+├── index.html                     # Página de aterrizaje (Landing Page) interactiva
+└── public/                        # Carpeta de recursos públicos del proyecto
+    ├── favicon.ico                # Favicon del sitio
+    └── assets/                    # Carpeta de recursos y activos multimedia
+        ├── styles/                # Hojas de estilo en cascada (.css)
+        │   └── styles.css         # Estilos globales, diseño responsive y tema
+        ├── images/                # Recursos gráficos e imágenes (.jpg, .png, etc.)
+        │   └── logo.jpg           # Logotipo oficial de GreenAlert
+        └── scripts/               # Lógica interactiva en JavaScript (.js)
+            └── main.js            # Controladores del mapa, modales, IA simulada y auth
 ```
 
